@@ -1,0 +1,90 @@
+# larder-ledgr .gitignore
+# started from python template, added our stuff -- Bram
+
+# --- python basics ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+
+# --- venv (Priya keeps naming hers differently, covering all bases) ---
+venv/
+.venv/
+env/
+.env/
+ENV/
+virtualenv/
+.virtualenv/
+venv_larder/
+venv_local/
+venv_test/
+# TODO: ask Priya to just use .venv like a normal person
+
+# --- secrets / keys / oops ---
+.env
+.env.local
+.env.*.local
+*.env
+config/secrets.yml
+config/secrets.yaml
+secrets.json
+credentials.json
+# the stripe key incident of february will not happen again
+*.pem
+*.key
+*.p12
+
+# --- data / exports ---
+# THE MARCH CSV. DO NOT CHECK IT IN. IT HAS CUSTOMER COOLER IDs.
+data/exports/march_cooler_audit_FINAL.csv
+data/exports/march_cooler_audit_FINAL_v2.csv
+data/exports/march_cooler_audit_USE_THIS_ONE.csv
+data/exports/*.csv
+# нет, серьозно, никаких CSV файлов
+data/raw/
+*.sqlite
+*.db
+
+# --- IDE / editor junk ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+logs/
+*.log
+log/
+# log files from the sensor daemon are huge, learned this the hard way
+sensor_daemon*.log
+
+# --- testing ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+
+# --- misc ---
+*.bak
+*.tmp
+tmp/
+scratch/
+# scratch/ folder has my local temp scripts, not for anyone else's eyes
